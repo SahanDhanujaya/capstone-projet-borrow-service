@@ -24,11 +24,12 @@ import java.time.LocalDateTime;
 public class Borrow {
     @Id
     private String id;
-    private int toolId;
+    private String toolId;
     private int userId;
-    private Status status;
+    private String status;
     private LocalDateTime startDate;
     private LocalDateTime endDate;
+    private double totalCost;
     @CreatedDate
     private LocalDateTime createdAt;
     @LastModifiedDate

@@ -14,5 +14,5 @@ public interface BorrowService {
     Borrow borrowTool (Borrow borrow);
     List<Borrow> getAllHistory ();
     List<Borrow> getHistoryForSpecificUser (int userId);
-    Borrow updateRequest (String id, Status status);
+    Borrow updateRequest (String id, String status);
 }

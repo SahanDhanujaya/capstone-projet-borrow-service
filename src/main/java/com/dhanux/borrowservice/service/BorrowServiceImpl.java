@@ -2,7 +2,6 @@ package com.dhanux.borrowservice.service;
 
 import com.dhanux.borrowservice.model.Borrow;
 import com.dhanux.borrowservice.repository.BorrowRepository;
-import com.dhanux.borrowservice.status.Status;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -23,7 +22,7 @@ public class BorrowServiceImpl implements BorrowService {
 
     @Override
     public Borrow borrowTool(Borrow borrow) {
-        borrow.setStatus(Status.PENDING);
+        borrow.setStatus("PENDING");
         borrow.setCreatedAt(LocalDateTime.now());
         borrow.setUpdatedAt(LocalDateTime.now());
         return borrowRepository.save(borrow);
@@ -40,7 +39,7 @@ public class BorrowServiceImpl implements BorrowService {
     }
 
     @Override
-    public Borrow updateRequest(String id, Status status) {
+    public Borrow updateRequest(String id, String status) {
         return borrowRepository.findById(id).map(existingBorrow -> {
             existingBorrow.setStatus(status);
             existingBorrow.setUpdatedAt(LocalDateTime.now());

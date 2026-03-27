@@ -16,9 +16,10 @@ import java.time.LocalDateTime;
 @Data
 public class BorrowDto {
     private String id;
-    private int toolId;
+    private String toolId;
     private int userId;
+    private String status;
     private LocalDateTime startDate;
     private LocalDateTime endDate;
-
+    private double totalCost;
 }
